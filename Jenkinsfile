@@ -30,24 +30,23 @@ pipeline {
       }
     }
     stage('Package') {
-      stage('Package') {
-  parallel {
-    stage('Create Jarfile') {
-      steps {
-        container('maven') {
-          sh 'mvn package -DskipTests'
+      parallel {
+        stage('Create Jarfile') {
+          steps {
+            container('maven') {
+              sh 'mvn package -DskipTests'
+            }
+          }
+        }
+        stage('OCI Image BnP') {
+          steps {
+            container('kaniko') {
+              sh '/kaniko/executor -f `pwd`/Dockerfile -c `pwd` --cache=true --destination=docker.io/VOTRE_PSEUDO/dso-demo'
+            }
+          }
         }
       }
-    }
-    stage('OCI Image BnP') {
-      steps {
-        container('kaniko') {
-          sh '/kaniko/executor -f `pwd`/Dockerfile -c `pwd` --cache=true --destination=docker.io/VOTRE_PSEUDO/dso-demo'
-        }
-      }
-    }
-  }
-}
+
     }
 
     stage('Deploy to Dev') {

@@ -49,8 +49,8 @@ pipeline {
 
         stage('OCI Image BnP') {
           steps {
-            container(name: 'kaniko') {
-              sh '/kaniko/executor -f `pwd`/Dockerfile -c `pwd` --cache=true --destination=docker.io/VOTRE_PSEUDO/dso-demo'
+            container('kaniko') {
+              sh '/kaniko/executor -f `pwd`/Dockerfile -c `pwd` --cache=true --destination=docker.io/clemencio21/dso-demo'
             }
 
           }
